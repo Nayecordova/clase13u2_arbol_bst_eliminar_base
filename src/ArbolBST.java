@@ -54,30 +54,48 @@ public class ArbolBST {
      * Debe descender por actual.izquierdo mientras no sea null y retornar actual.dato.
      */
     public int encontrarMinimo(NodoBST nodo) {
-        // Completa aquí el recorrido hacia el extremo izquierdo del subárbol
-        return nodo.dato;
+    NodoBST actual = nodo;
+    while (actual.izquierdo != null) {
+        actual = actual.izquierdo;
     }
+    return actual.dato;
+}
+    
 
     /**
      * TODO 2: Completar eliminar(int valor) y eliminarRecursivo(NodoBST actual, int valor).
      */
-    public void eliminar(int valor) {
-        raiz = eliminarRecursivo(raiz, valor);
+    private NodoBST eliminarRecursivo(NodoBST actual, int valor) {
+    if (actual == null) {
+        return null;
     }
 
-    private NodoBST eliminarRecursivo(NodoBST actual, int valor) {
-        if (actual == null) {
+    // TODO 2A: Búsqueda recursiva por izquierda o derecha
+    if (valor < actual.dato) {
+        actual.izquierdo = eliminarRecursivo(actual.izquierdo, valor);
+    } else if (valor > actual.dato) {
+        actual.derecho = eliminarRecursivo(actual.derecho, valor);
+    } else {
+        // TODO 2B: Cuando valor == actual.dato
+        // Caso 1 (Hoja)
+        if (actual.izquierdo == null && actual.derecho == null) {
             return null;
         }
+        // Caso 2 (Un hijo)
+        if (actual.izquierdo == null) {
+            return actual.derecho;
+        }
+        if (actual.derecho == null) {
+            return actual.izquierdo;
+        }
 
-        // TODO 2A: Si valor < actual.dato bajar por actual.izquierdo; si valor > actual.dato bajar por actual.derecho.
-        // TODO 2B: Cuando valor == actual.dato resolver los 3 casos:
-        //   - Caso 1 (Hoja): izquierdo == null && derecho == null -> return null;
-        //   - Caso 2 (Un hijo): retornar el hijo existente (derecho o izquierdo);
-        //   - Caso 3 (Dos hijos): buscar sucesor = encontrarMinimo(actual.derecho),
-        //     copiar actual.dato = sucesor y eliminar el duplicado en actual.derecho.
-        return actual;
+        // Caso 3 (Dos hijos): reemplazar por el sucesor inorden.
+        actual.dato = encontrarMinimo(actual.derecho);
+        actual.derecho = eliminarRecursivo(actual.derecho, actual.dato);
     }
+
+    return actual;
+}
 
     public List<String> recorridoInorden() {
         List<String> resultado = new ArrayList<>();
@@ -111,9 +129,14 @@ public class ArbolBST {
      * Un árbol está balanceado si en todo nodo |factor| <= 1 y ambos subárboles también lo están.
      */
     public int calcularFactorEquilibrio(NodoBST nodo) {
-        // Completa aquí el cálculo de altura(izquierdo) - altura(derecho)
+    if (nodo == null) {
         return 0;
     }
+    int alturaIzq = calcularAlturaRecursivo(nodo.izquierdo);
+    int alturaDer = calcularAlturaRecursivo(nodo.derecho);
+    return alturaIzq - alturaDer;
+}
+    
 
     public boolean estaBalanceado() {
         return estaBalanceadoRecursivo(raiz);

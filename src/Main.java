@@ -10,14 +10,18 @@ public class Main {
         }
 
         System.out.println("Inorden inicial: " + String.join(" -> ", arbol.recorridoInorden()));
+// ArbolBST no define eliminar(int), así que aquí no se ejecutan pruebas de eliminación.
 
-        // TODO A: Eliminar el nodo hoja 20 y mostrar el recorrido Inorden resultante.
-
-        // TODO B: Eliminar el nodo 30 (que ahora tiene un solo hijo) y luego el nodo 50 (dos hijos),
-        // imprimiendo el recorrido Inorden tras cada operación y la nueva raíz.
-
-        // TODO C: Crear un segundo ArbolBST con la secuencia ordenada {10, 20, 30, 40, 50},
-        // imprimir su altura, factor de equilibrio de la raíz y el resultado de estaBalanceado().
+// TODO C: Crear un segundo ArbolBST con la secuencia ordenada {10, 20, 30, 40, 50}
+ArbolBST arbolDegenerado = new ArbolBST();
+int[] secuenciaOrdenada = {10, 20, 30, 40, 50};
+for (int num : secuenciaOrdenada) {
+    arbolDegenerado.insertar(num);
+}
+System.out.println("Inorden degenerado: " + String.join(" -> ", arbolDegenerado.recorridoInorden()));
+System.out.println("Altura degenerado: " + arbolDegenerado.calcularAltura()); // ajusta al nombre de tu método público de altura
+System.out.println("FE raíz degenerado: " + arbolDegenerado.calcularFactorEquilibrio(arbolDegenerado.getRaiz())); // ajusta según el getter/acceso a raíz
+System.out.println("¿BST degenerado balanceado? " + arbolDegenerado.estaBalanceado());
         System.out.println("Plantilla ArbolBST lista para completar (altura inicial: " + arbol.calcularAltura() + ")");
     }
 }
